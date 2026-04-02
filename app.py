@@ -137,7 +137,7 @@ with tab3:
 with tab4:
     st.header('Seasonality & Trend')
 
-    monthly = df.groupby(pd.Grouper(key='Date', freq='M')).sum(numeric_only=True).reset_index()
+    monthly = df.groupby(pd.Grouper(key='Date', freq='ME')).sum(numeric_only=True).reset_index()
     monthly['ROAS (%)'] = (monthly['Revenue'] / monthly['Cost Ads']) * 100
 
     fig1 = px.line(monthly, x='Date', y='Revenue', title='Monthly Revenue')
