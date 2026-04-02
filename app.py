@@ -84,7 +84,7 @@ with tab1:
     col2.metric('CTR (%)', f"{ctr}")
     col3.metric('ROAS (%)', f"{roas}")
 
-    monthly = df.groupby(pd.Grouper(key='Date', freq='M')).sum(numeric_only=True).reset_index()
+    monthly = df.groupby(pd.Grouper(key='Date', freq='ME')).sum(numeric_only=True).reset_index()
 
     fig = px.line(
         monthly,
